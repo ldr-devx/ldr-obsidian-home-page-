@@ -1,0 +1,38 @@
+/* ─────────────────────────────────────────────
+   LDR | Home Page — animations.css
+───────────────────────────────────────────── */
+
+/* ── Scroll reveal ───────────────────────── */
+.ldr-scroll-reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.ldr-scroll-reveal.ldr-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ── Note card hover ─────────────────────── */
+.ldr-note-card {
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1),
+              box-shadow 0.3s ease;
+}
+
+.ldr-note-card:hover {
+  transform: translateY(-8px) scale(1.02);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5),
+              0 0 0 1px rgba(255, 255, 255, 0.05);
+}
+
+/* ── Edit mode toggle ────────────────────── */
+.ldr-edit-mode-active {
+  outline: 1px dashed var(--interactive-accent);
+  outline-offset: 2px;
+  cursor: pointer;
+}
+
+.ldr-edit-mode-active:hover {
+  outline-color: var(--text-accent);
+}

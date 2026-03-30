@@ -1,0 +1,10 @@
+{
+  "id": "ldr-obsidian-home-page",
+  "name": "LDR | Home Page",
+  "version": "1.0.0",
+  "minAppVersion": "1.0.0",
+  "description": "A minimal, customizable home page dashboard for Obsidian.",
+  "author": "LDR_Dev",
+  "authorUrl": "https://github.com/ldr-devx",
+  "isDesktopOnly": true
+}

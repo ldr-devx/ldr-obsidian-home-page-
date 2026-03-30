@@ -1,0 +1,93 @@
+/* ─────────────────────────────────────────────
+   LDR | Home Page — dashboard.css
+   Uses Obsidian CSS variables for theme compat.
+───────────────────────────────────────────── */
+
+/* ── Fonts (PPModelMono) ─────────────────── */
+@font-face {
+  font-family: 'PPModelMono';
+  src: url('./fonts/PPModelMono-Light.otf') format('opentype');
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'PPModelMono';
+  src: url('./fonts/PPModelMono-LightItalic.otf') format('opentype');
+  font-weight: 300;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'PPModelMono';
+  src: url('./fonts/PPModelMono-Medium.otf') format('opentype');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'PPModelMono';
+  src: url('./fonts/PPModelMono-MediumItalic.otf') format('opentype');
+  font-weight: 500;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'PPModelMono';
+  src: url('./fonts/PPModelMono-Super.otf') format('opentype');
+  font-weight: 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'PPModelMono';
+  src: url('./fonts/PPModelMono-SuperItalic.otf') format('opentype');
+  font-weight: 900;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'PPModelPlastic';
+  src: url('./fonts/PPModelPlastic-LightItalic.otf') format('opentype');
+  font-weight: 300;
+  font-style: italic;
+  font-display: swap;
+}
+
+/* ── Root container ──────────────────────── */
+.ldr-dashboard-root {
+  font-family: 'PPModelMono', 'Courier New', monospace;
+  background-color: var(--background-primary);
+  color: var(--text-normal);
+  height: 100%;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 0;
+  margin: 0;
+}
+
+/* ── Phase 1 placeholder ─────────────────── */
+.ldr-dashboard-loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  gap: 8px;
+}
+
+.ldr-placeholder-text {
+  font-family: 'PPModelMono', monospace;
+  font-weight: 500;
+  font-size: 14px;
+  color: var(--text-normal);
+  margin: 0;
+}
+
+.ldr-placeholder-sub {
+  font-family: 'PPModelMono', monospace;
+  font-weight: 300;
+  font-size: 12px;
+  color: var(--text-muted);
+  margin: 0;
+}

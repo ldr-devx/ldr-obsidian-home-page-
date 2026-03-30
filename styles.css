@@ -1,0 +1,1336 @@
+/* ─────────────────────────────────────────────
+   LDR | Home Page — styles.css
+───────────────────────────────────────────── */
+
+/* ── Root ────────────────────────────────── */
+.ldr-root {
+    font-family: "PPModelMono", "Courier New", monospace;
+    background-color: var(--background-primary);
+    color: var(--text-normal);
+    height: 100%;
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding: 0;
+    scroll-behavior: smooth;
+}
+
+/* ── Navbar ──────────────────────────────── */
+.ldr-navbar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background-color: var(--background-primary);
+    border-bottom: 1px solid var(--background-modifier-border);
+}
+.ldr-navbar-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px 48px;
+    max-width: 1200px;
+    margin: 0 auto;
+    box-sizing: border-box;
+    width: 100%;
+}
+.ldr-vault-title {
+    font-family: "PPModelMono", monospace;
+    font-weight: 300;
+    font-size: 13px;
+    color: var(--text-muted);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+.ldr-navbar-center {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    background-color: var(--background-secondary);
+    border: 1px solid var(--background-modifier-border);
+    border-radius: 20px;
+    padding: 6px 14px;
+}
+.ldr-nav-btn {
+    font-family: "PPModelMono", monospace;
+    font-weight: 300;
+    font-size: 12px;
+    color: var(--text-muted);
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 4px 12px;
+    border-radius: 12px;
+    letter-spacing: 0.04em;
+    transition:
+        color 0.2s ease,
+        background 0.2s ease;
+    box-shadow: none;
+}
+.ldr-nav-btn:hover {
+    color: var(--text-normal);
+    background-color: var(--background-modifier-hover);
+}
+.ldr-navbar-right {
+    display: flex;
+    align-items: center;
+}
+.ldr-edit-btn {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: 1px solid var(--background-modifier-border);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition:
+        border-color 0.2s ease,
+        background 0.2s ease;
+}
+.ldr-edit-btn:hover {
+    border-color: var(--text-muted);
+}
+.ldr-edit-active {
+    border-color: var(--interactive-accent) !important;
+    background-color: var(--interactive-accent-hover);
+}
+.ldr-edit-icon::after {
+    content: "";
+    display: block;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    border: 1px solid var(--text-muted);
+}
+.ldr-edit-active .ldr-edit-icon::after {
+    background-color: var(--interactive-accent);
+    border-color: var(--interactive-accent);
+}
+
+/* ── Sections common layout ──────────────── */
+.ldr-hero,
+.ldr-quote-row,
+.ldr-mid-row,
+.ldr-text-row,
+.ldr-trio-row,
+.ldr-divider {
+    padding-left: 48px;
+    padding-right: 48px;
+    max-width: 1200px;
+    margin-left: auto;
+    margin-right: auto;
+    box-sizing: border-box;
+    width: 100%;
+}
+
+/* cards-section NO lleva max-width — ocupa todo el ancho */
+.ldr-cards-section {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+/* ── Hero ────────────────────────────────── */
+.ldr-hero {
+    padding-top: 48px;
+    padding-bottom: 0;
+}
+.ldr-hero-inner {
+    width: 100%;
+    height: 240px;
+    border-radius: 12px;
+    border: 1px solid var(--background-modifier-border);
+    background-color: var(--background-secondary);
+    overflow: hidden;
+    position: relative;
+}
+
+/* ── Title block — ARS LONGA VITA BREVIS ── */
+.ldr-title-block {
+    padding-top: 80px;
+    padding-bottom: 32px;
+    text-align: center;
+}
+.ldr-hero-title {
+    font-family: "Playfair Display", "Georgia", serif;
+    font-weight: 900;
+    font-style: italic;
+    font-size: clamp(38px, 5.5vw, 72px);
+    color: var(--text-normal);
+    letter-spacing: -0.01em;
+    margin: 0;
+    line-height: 1;
+    border: none;
+    padding: 0;
+}
+
+/* ── Quote row ─────────────────────────── */
+.ldr-quote-row {
+    display: flex;
+    align-items: center;
+    gap: 0;
+    padding-top: 60px;
+    padding-bottom: 220px;
+}
+.ldr-quote-icon {
+    width: 100px;
+    min-width: 100px;
+    height: 100px;
+    color: var(--text-faint);
+    opacity: 0.6;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.ldr-quote-icon svg {
+    width: 70px;
+    height: 70px;
+}
+.ldr-quote-divider {
+    width: 1px;
+    height: 90px;
+    background-color: var(--background-modifier-border);
+    margin: 0 24px 0 8px;
+    flex-shrink: 0;
+}
+.ldr-quote-text {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+.ldr-quote-body {
+    font-family: "PPModelMono", monospace;
+    font-weight: 300;
+    font-style: italic;
+    font-size: 12px;
+    color: var(--text-muted);
+    line-height: 1.8;
+    margin: 0;
+}
+.ldr-quote-author {
+    font-family: "PPModelMono", monospace;
+    font-weight: 300;
+    font-size: 11px;
+    color: var(--text-faint);
+    margin: 0;
+    letter-spacing: 0.04em;
+}
+
+/* ── Clock widget (tipografía y colores — layout en mid-row) ── */
+.ldr-clock-date {
+    margin: 0;
+    font-family: "PPModelMono", monospace;
+    font-weight: 300;
+    font-size: 10px;
+    color: var(--text-faint);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    opacity: 0.6;
+}
+.ldr-clock-time {
+    margin: 0;
+    font-family: "PPModelMono", monospace;
+    font-weight: 300;
+    font-size: clamp(28px, 3.5vw, 44px);
+    color: var(--text-normal);
+    letter-spacing: 0.04em;
+    line-height: 1.1;
+    text-shadow: 0 0 24px rgba(255, 255, 255, 0.08);
+}
+.ldr-clock-day {
+    margin: 0;
+    font-family: "PPModelMono", monospace;
+    font-weight: 300;
+    font-size: 10px;
+    color: var(--text-faint);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    opacity: 0.45;
+}
+
+/* ── Mid row ─────────────────────────────── */
+.ldr-mid-row {
+    display: grid;
+    grid-template-columns: 1fr 1.4fr;
+    gap: 16px;
+    padding-top: 16px;
+    padding-bottom: 160px;
+    align-items: start;
+}
+/* ldr-mid-left es flex-column: el panel tall y el reloj se apilan */
+.ldr-mid-left {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    width: 100%;
+}
+.ldr-mid-right {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+.ldr-panel-tall {
+    height: 320px;
+    border-radius: 12px;
+    border: 1px solid var(--background-modifier-border);
+    background-color: var(--background-secondary);
+    overflow: hidden;
+    width: 100%;
+}
+.ldr-panel-short {
+    height: 140px;
+    border-radius: 12px;
+    border: 1px solid var(--background-modifier-border);
+    background-color: var(--background-secondary);
+    overflow: hidden;
+}
+.ldr-panel-inner {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--background-secondary);
+    transition: background-color 0.2s ease;
+}
+.ldr-panel-placeholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+}
+.ldr-panel-label {
+    font-family: "PPModelMono", monospace;
+    font-weight: 300;
+    font-size: 11px;
+    color: var(--text-faint);
+    letter-spacing: 0.08em;
+    opacity: 0.5;
+}
+.ldr-edit-mode-panel {
+    cursor: pointer;
+    outline: 1px dashed var(--background-modifier-border);
+    outline-offset: -2px;
+}
+.ldr-edit-mode-panel:hover {
+    outline-color: var(--interactive-accent);
+    background-color: var(--background-modifier-hover);
+}
+
+/* Reloj alineado al ancho de la columna izquierda */
+.ldr-clock-widget {
+    width: 100%;
+    box-sizing: border-box;
+    border-radius: 12px;
+    border: 1px solid var(--background-modifier-border);
+    background-color: var(--background-secondary);
+    padding: 18px 22px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+/* ── Todo widget ─────────────────────────── */
+.ldr-todo-widget {
+    border-radius: 12px;
+    border: 1px solid var(--background-modifier-border);
+    background-color: var(--background-secondary);
+    padding: 18px 20px;
+    height: 320px;
+    min-height: 320px;
+    max-height: 320px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    flex-shrink: 0;
+}
+.ldr-todo-title {
+    font-family: "PPModelMono", monospace;
+    font-weight: 500;
+    font-size: 11px;
+    color: var(--text-muted);
+    letter-spacing: 0.12em;
+    text-align: center;
+    margin: 0 0 14px 0;
+}
+.ldr-todo-tabs {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    margin-bottom: 14px;
+    background-color: var(--background-primary);
+    border: 1px solid var(--background-modifier-border);
+    border-radius: 20px;
+    padding: 4px 8px;
+    width: fit-content;
+    margin-left: auto;
+    margin-right: auto;
+}
+.ldr-todo-tab {
+    font-family: "PPModelMono", monospace;
+    font-size: 10px;
+    font-weight: 300;
+    color: var(--text-faint);
+    background: none;
+    border: none;
+    border-radius: 12px;
+    padding: 4px 12px;
+    cursor: pointer;
+    transition:
+        background 0.15s ease,
+        color 0.15s ease;
+    box-shadow: none;
+    white-space: nowrap;
+    letter-spacing: 0.03em;
+}
+.ldr-todo-tab:hover {
+    color: var(--text-muted);
+}
+.ldr-todo-tab-active {
+    background-color: var(--background-modifier-hover) !important;
+    color: var(--text-normal) !important;
+    position: relative;
+}
+.ldr-todo-tab-active::before {
+    content: "";
+    display: inline-block;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background-color: var(--interactive-accent);
+    margin-right: 6px;
+    vertical-align: middle;
+    margin-top: -1px;
+}
+.ldr-todo-list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    flex: 1;
+    overflow-y: auto;
+    min-height: 0;
+}
+.ldr-todo-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 2px 0;
+}
+.ldr-todo-checkbox {
+    margin-top: 2px;
+    flex-shrink: 0;
+    accent-color: var(--interactive-accent);
+    cursor: pointer;
+}
+.ldr-todo-label {
+    font-family: "PPModelMono", monospace;
+    font-weight: 300;
+    font-size: 12px;
+    color: var(--text-normal);
+    line-height: 1.5;
+    cursor: pointer;
+}
+.ldr-todo-done {
+    color: var(--text-faint);
+    text-decoration: line-through;
+}
+.ldr-todo-empty {
+    font-family: "PPModelMono", monospace;
+    font-weight: 300;
+    font-size: 11px;
+    color: var(--text-faint);
+    text-align: center;
+    opacity: 0.5;
+    margin: 12px 0;
+}
+.ldr-todo-create-btn {
+    font-family: "PPModelMono", monospace;
+    font-weight: 300;
+    font-size: 11px;
+    color: var(--text-muted);
+    background: none;
+    border: 1px solid var(--background-modifier-border);
+    border-radius: 6px;
+    padding: 5px 12px;
+    cursor: pointer;
+    display: block;
+    margin: 6px auto 0;
+    box-shadow: none;
+    transition: border-color 0.2s ease;
+}
+.ldr-todo-create-btn:hover {
+    border-color: var(--text-muted);
+    color: var(--text-normal);
+}
+
+/* ── Todo — links clickeables (punto 5) ─── */
+.ldr-todo-label a {
+    color: var(--interactive-accent);
+    text-decoration: none;
+    cursor: pointer;
+}
+.ldr-todo-label a:hover {
+    text-decoration: underline;
+}
+
+/* ── Todo — edición inline MD (punto 6) ─── */
+.ldr-todo-edit-btn {
+    font-family: "PPModelMono", monospace;
+    font-size: 10px;
+    font-weight: 300;
+    color: var(--text-faint);
+    background: none;
+    border: 1px solid var(--background-modifier-border);
+    border-radius: 8px;
+    padding: 3px 10px;
+    cursor: pointer;
+    margin-left: auto;
+    margin-bottom: 10px;
+    display: block;
+    width: fit-content;
+    transition:
+        color 0.15s ease,
+        border-color 0.15s ease;
+    box-shadow: none;
+}
+.ldr-todo-edit-btn:hover {
+    color: var(--text-normal);
+    border-color: var(--text-muted);
+}
+.ldr-todo-edit-btn.ldr-editing {
+    color: var(--interactive-accent);
+    border-color: var(--interactive-accent);
+}
+.ldr-todo-editor {
+    flex: 1;
+    min-height: 0;
+    width: 100%;
+    box-sizing: border-box;
+    font-family: "PPModelMono", monospace;
+    font-weight: 300;
+    font-size: 11px;
+    line-height: 1.6;
+    color: var(--text-normal);
+    background-color: var(--background-primary);
+    border: 1px solid var(--background-modifier-border);
+    border-radius: 8px;
+    padding: 10px 12px;
+    resize: none;
+    outline: none;
+    overflow-y: auto;
+}
+.ldr-todo-editor:focus {
+    border-color: var(--interactive-accent);
+}
+
+/* ── Trio row ────────────────────────────── */
+.ldr-trio-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+    padding-top: 120px;
+    padding-bottom: 240px;
+}
+
+/* Panel trio: position relative para el shortcut overlay */
+.ldr-panel-trio {
+    height: 500px;
+    border-radius: 12px;
+    border: 1px solid var(--background-modifier-border);
+    background-color: var(--background-secondary);
+    overflow: hidden;
+    position: relative;
+    cursor: pointer;
+    transition: border-color 0.2s ease;
+}
+.ldr-panel-trio:hover {
+    border-color: rgba(255, 255, 255, 0.2);
+}
+
+/* Shortcut overlay en la parte inferior del panel */
+.ldr-panel-shortcut {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 14px 18px;
+    background: linear-gradient(
+        to top,
+        rgba(0, 0, 0, 0.72) 0%,
+        transparent 100%
+    );
+    display: flex;
+    align-items: flex-end;
+    cursor: pointer;
+    z-index: 5;
+    transition: opacity 0.2s ease;
+    opacity: 0;
+}
+.ldr-panel-trio:hover .ldr-panel-shortcut {
+    opacity: 1;
+}
+
+.ldr-panel-shortcut-label {
+    font-family: "PPModelMono", monospace;
+    font-weight: 300;
+    font-size: 11px;
+    color: rgba(255, 255, 255, 0.85);
+    letter-spacing: 0.1em;
+    text-transform: lowercase;
+}
+
+/* ── Divider ─────────────────────────────── */
+.ldr-divider {
+    height: 1px;
+    background-color: var(--background-modifier-border);
+    margin-top: 0;
+    margin-bottom: 0;
+}
+
+/* ── Footer ──────────────────────────────── */
+.ldr-footer {
+    height: 60px;
+}
+
+/* ─────────────────────────────────────────────
+   ANIMATION SYSTEM
+   ldr-anim-block: contenedor observado
+   ldr-anim-enter: entrando al viewport
+   ldr-anim-exit: saliendo del viewport
+   ldr-anim-fade: fade in/out
+   ldr-anim-slide-left: entra desde la izquierda
+   ldr-anim-slide-right: entra desde la derecha
+   ldr-anim-slide-up: entra desde abajo
+   ldr-loop-anim: animación en bucle constante
+   ldr-anim-paused: pausa las animaciones en bucle
+───────────────────────────────────────────── */
+
+/* ── Estado inicial — todo invisible ─────── */
+.ldr-anim-fade,
+.ldr-anim-slide-left,
+.ldr-anim-slide-right,
+.ldr-anim-slide-up {
+    opacity: 0;
+    will-change: transform, opacity;
+}
+
+.ldr-anim-slide-left {
+    transform: translateX(-60px);
+}
+.ldr-anim-slide-right {
+    transform: translateX(60px);
+}
+.ldr-anim-slide-up {
+    transform: translateY(48px);
+}
+.ldr-anim-fade {
+    transform: translateY(16px);
+}
+
+/* ── Entrada al viewport ─────────────────── */
+.ldr-anim-enter.ldr-anim-fade {
+    opacity: 1;
+    transform: translateY(0);
+    transition:
+        opacity 1.1s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 1.1s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.ldr-anim-enter.ldr-anim-slide-left {
+    opacity: 1;
+    transform: translateX(0);
+    transition:
+        opacity 1s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 1s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.ldr-anim-enter.ldr-anim-slide-right {
+    opacity: 1;
+    transform: translateX(0);
+    transition:
+        opacity 1s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 1s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.ldr-anim-enter.ldr-anim-slide-up {
+    opacity: 1;
+    transform: translateY(0);
+    transition:
+        opacity 1s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 1s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ── Salida del viewport (al revés) ──────── */
+.ldr-anim-exit.ldr-anim-fade {
+    opacity: 0;
+    transform: translateY(-16px);
+    transition:
+        opacity 0.8s cubic-bezier(0.55, 0, 0.45, 1),
+        transform 0.8s cubic-bezier(0.55, 0, 0.45, 1);
+}
+.ldr-anim-exit.ldr-anim-slide-left {
+    opacity: 0;
+    transform: translateX(-60px);
+    transition:
+        opacity 0.8s cubic-bezier(0.55, 0, 0.45, 1),
+        transform 0.8s cubic-bezier(0.55, 0, 0.45, 1);
+}
+.ldr-anim-exit.ldr-anim-slide-right {
+    opacity: 0;
+    transform: translateX(60px);
+    transition:
+        opacity 0.8s cubic-bezier(0.55, 0, 0.45, 1),
+        transform 0.8s cubic-bezier(0.55, 0, 0.45, 1);
+}
+.ldr-anim-exit.ldr-anim-slide-up {
+    opacity: 0;
+    transform: translateY(48px);
+    transition:
+        opacity 0.8s cubic-bezier(0.55, 0, 0.45, 1),
+        transform 0.8s cubic-bezier(0.55, 0, 0.45, 1);
+}
+
+/* ── Bloque mid-row: los hijos se animan independientemente ── */
+/* El contenedor mid-row no tiene opacity propia */
+.ldr-mid-row.ldr-anim-block {
+    opacity: 1 !important;
+    transform: none !important;
+}
+.ldr-trio-row.ldr-anim-block {
+    opacity: 1 !important;
+    transform: none !important;
+}
+
+/* Stagger: hijos del trio entran escalonados */
+.ldr-trio-row .ldr-panel-trio.ldr-anim-slide-left {
+    transition-delay: 0ms;
+}
+.ldr-trio-row .ldr-panel-trio.ldr-anim-slide-up {
+    transition-delay: 100ms;
+}
+.ldr-trio-row .ldr-panel-trio.ldr-anim-slide-right {
+    transition-delay: 200ms;
+}
+
+/* Al salir, sin delay para que sea inmediato */
+.ldr-trio-row .ldr-panel-trio.ldr-anim-exit {
+    transition-delay: 0ms !important;
+}
+
+/* Stagger mid-row */
+.ldr-mid-row .ldr-anim-slide-left {
+    transition-delay: 0ms;
+}
+.ldr-mid-row .ldr-anim-slide-right {
+    transition-delay: 120ms;
+}
+.ldr-mid-row .ldr-anim-exit {
+    transition-delay: 0ms !important;
+}
+
+/* ── Loop animation — pulso suave de opacidad ── */
+@keyframes ldr-pulse-opacity {
+    0% {
+        opacity: 1;
+    }
+    45% {
+        opacity: 0.55;
+    }
+    55% {
+        opacity: 0.55;
+    }
+    100% {
+        opacity: 1;
+    }
+}
+
+.ldr-loop-anim {
+    animation: ldr-pulse-opacity 4s ease-in-out infinite;
+}
+.ldr-loop-anim.ldr-anim-paused {
+    animation-play-state: paused;
+}
+
+/* ── Scroll reveal legacy (divider) ──────── */
+.ldr-scroll-reveal {
+    opacity: 0;
+    transform: translateY(20px);
+    transition:
+        opacity 0.55s ease,
+        transform 0.55s ease;
+}
+.ldr-scroll-reveal.ldr-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* ─────────────────────────────────────────────
+   NOTE CARDS — titulo superpuesto + scroll infinito
+───────────────────────────────────────────── */
+
+/* ── Section ─────────────────────────────── */
+/*
+  Posicion relativa para contener el titulo absoluto y el boton FAB.
+  Altura fija: el titulo ocupa la parte superior, las tarjetas la inferior.
+  NO tiene max-width — el scene ocupa todo el ancho de la pantalla.
+*/
+.ldr-cards-section {
+    position: relative;
+    padding: 0 0 120px 0; /* padding-bottom para que el expand no quede cortado */
+    margin: 0;
+    overflow: visible; /* visible para no cortar tarjetas expandidas */
+}
+
+/* ── Titulo BG superpuesto ───────────────── */
+.ldr-cards-bg-title {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    font-family: "Playfair Display", "Georgia", serif;
+    font-weight: 900;
+    font-size: clamp(72px, 14vw, 180px);
+    line-height: 0.88;
+    letter-spacing: -0.03em;
+    color: var(--text-normal);
+    margin: 0;
+    padding: 8px 0 0 0;
+    margin-bottom: -110px;
+    border: none;
+    pointer-events: none;
+    user-select: none;
+    /* El titulo se superpone parcialmente con la escena de tarjetas */
+}
+
+/* ── FAB row (edit mode) ─────────────────── */
+.ldr-fab-row {
+    position: absolute;
+    top: 52px;
+    right: 32px;
+    z-index: 20;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    align-items: flex-end;
+}
+.ldr-manage-notes-fab {
+    background-color: var(--background-primary) !important;
+    border-color: rgba(255, 255, 255, 0.1) !important;
+    color: var(--text-muted) !important;
+}
+.ldr-manage-notes-fab:hover {
+    border-color: rgba(255, 255, 255, 0.26) !important;
+    color: var(--text-normal) !important;
+}
+
+/* ── Manage notes modal ──────────────────── */
+.ldr-manage-note-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 8px 10px;
+    border-radius: 6px;
+    transition: background 0.15s ease;
+}
+.ldr-manage-note-row:hover {
+    background-color: var(--background-modifier-hover);
+}
+.ldr-manage-note-info {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    flex: 1;
+    min-width: 0;
+}
+.ldr-manage-remove-btn {
+    font-family: "PPModelMono", monospace;
+    font-size: 10px;
+    font-weight: 300;
+    color: var(--text-error);
+    background: none;
+    border: 1px solid var(--text-error);
+    border-radius: 6px;
+    padding: 4px 10px;
+    cursor: pointer;
+    flex-shrink: 0;
+    opacity: 0.6;
+    transition: opacity 0.15s ease;
+    box-shadow: none;
+}
+.ldr-manage-remove-btn:hover {
+    opacity: 1;
+}
+
+/* ── Boton FAB (esquina superior derecha) ── */
+/*
+  Identico al de la imagen de referencia:
+  pill oscuro, borde sutil, texto monospace pequeno
+*/
+.ldr-add-notes-fab {
+    font-family: "PPModelMono", monospace;
+    font-weight: 300;
+    font-size: 12px;
+    color: var(--text-normal);
+    background-color: var(--background-secondary);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 100px;
+    padding: 9px 20px;
+    cursor: pointer;
+    letter-spacing: 0.04em;
+    box-shadow:
+        0 2px 12px rgba(0, 0, 0, 0.32),
+        inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    transition:
+        border-color 0.18s ease,
+        background-color 0.18s ease;
+}
+.ldr-add-notes-fab:hover {
+    border-color: rgba(255, 255, 255, 0.32);
+    background-color: var(--background-modifier-hover);
+}
+
+/* ── Scene ───────────────────────────────── */
+/*
+  perspective fuerte con origin bajo = rueda emergiendo desde abajo.
+  overflow: visible en Y para que las tarjetas expandidas no se corten.
+  Solo el eje X tiene fade + clip via el pseudo ::before.
+*/
+.ldr-fan-scene {
+    position: relative;
+    width: 100%;
+    /* Más alto para acomodar efecto de rueda: parte baja del arco visible */
+    height: 340px;
+    margin-top: -40px;
+    perspective: 1100px;
+    /* Origin muy bajo: el punto de fuga está debajo, como una rueda */
+    perspective-origin: 50% 200%;
+    /* overflow-x clip vía máscara lateral, overflow-y visible para expand */
+    overflow: visible;
+    z-index: 2;
+}
+
+/* Fades laterales — clip horizontal sin cortar verticalmente */
+.ldr-fan-scene::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 10;
+    pointer-events: none;
+    background: linear-gradient(
+        to right,
+        var(--background-primary) 0%,
+        transparent 10%,
+        transparent 90%,
+        var(--background-primary) 100%
+    );
+}
+
+/* ── Track ───────────────────────────────── */
+.ldr-fan-track {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: flex-end;
+    gap: 12px;
+    padding: 20px 50% 20px 50%;
+    overflow-x: scroll;
+    overflow-y: visible;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    box-sizing: border-box;
+    transform-style: preserve-3d;
+}
+.ldr-fan-track::-webkit-scrollbar {
+    display: none;
+}
+
+/* ── Card ────────────────────────────────── */
+.ldr-note-card {
+    flex-shrink: 0;
+    width: 220px;
+    height: 170px;
+    padding: 16px 18px 14px;
+    border-radius: 18px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    background:
+        linear-gradient(
+            155deg,
+            rgba(255, 255, 255, 0.055) 0%,
+            rgba(255, 255, 255, 0.016) 45%,
+            rgba(0, 0, 0, 0.14) 100%
+        ),
+        radial-gradient(
+            circle at 12% 12%,
+            rgba(255, 255, 255, 0.09),
+            transparent 32%
+        ),
+        var(--background-secondary);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    position: relative;
+    overflow: hidden;
+    /* transform-origin: base — la inclinacion y el expand parten de abajo */
+    transform-origin: center bottom;
+    will-change: transform, opacity;
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.08),
+        0 16px 32px rgba(0, 0, 0, 0.24),
+        0 6px 14px rgba(0, 0, 0, 0.16);
+    transition:
+        height 0.42s cubic-bezier(0.34, 1.18, 0.64, 1),
+        box-shadow 0.22s ease,
+        border-color 0.22s ease;
+}
+.ldr-note-card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 18px;
+    background: linear-gradient(
+        175deg,
+        rgba(255, 255, 255, 0.07) 0%,
+        transparent 30%
+    );
+    pointer-events: none;
+}
+.ldr-note-card:hover {
+    border-color: rgba(255, 255, 255, 0.22);
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.12),
+        0 24px 48px rgba(0, 0, 0, 0.34),
+        0 8px 20px rgba(0, 0, 0, 0.22);
+}
+
+/* Estado expandido — altura variable via CSS custom property --expand-h */
+.ldr-card-expanded {
+    /* --expand-h se setea desde JS según la distancia al centro */
+    height: var(--expand-h, 255px) !important;
+    border-color: rgba(255, 255, 255, 0.26) !important;
+    overflow-y: auto !important;
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.14),
+        0 28px 56px rgba(0, 0, 0, 0.42),
+        0 10px 24px rgba(0, 0, 0, 0.28) !important;
+}
+.ldr-card-expanded .ldr-note-card-preview {
+    -webkit-line-clamp: 14;
+    opacity: 0.88;
+}
+
+/* ── Card content ────────────────────────── */
+.ldr-note-card-date {
+    margin: 0 0 8px;
+    font-family: "PPModelMono", monospace;
+    font-weight: 300;
+    font-size: 9px;
+    color: var(--text-faint);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    opacity: 0.55;
+}
+.ldr-note-card-title {
+    margin: 0 0 8px;
+    font-family: "PPModelMono", monospace;
+    font-weight: 500;
+    font-size: 16px;
+    color: var(--text-normal);
+    line-height: 1.1;
+    letter-spacing: 0.01em;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+.ldr-note-card-preview {
+    margin: 0;
+    font-family: "PPModelMono", monospace;
+    font-weight: 300;
+    font-size: 10px;
+    color: var(--text-faint);
+    line-height: 1.5;
+    opacity: 0.65;
+    display: -webkit-box;
+    -webkit-line-clamp: 4;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+/* ── Remove button ───────────────────────── */
+.ldr-card-remove-btn {
+    position: absolute;
+    top: 9px;
+    right: 9px;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    border: 1px solid var(--background-modifier-border);
+    background: var(--background-primary);
+    color: var(--text-muted);
+    font-size: 11px;
+    line-height: 1;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    opacity: 0;
+    z-index: 5;
+    transition:
+        border-color 0.15s,
+        color 0.15s,
+        opacity 0.15s;
+    box-shadow: none;
+}
+.ldr-note-card:hover .ldr-card-remove-btn {
+    opacity: 1;
+}
+.ldr-card-remove-btn:hover {
+    border-color: var(--text-error);
+    color: var(--text-error);
+}
+
+/* ── Placeholder ─────────────────────────── */
+.ldr-cards-placeholder {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+}
+.ldr-placeholder-text {
+    font-family: "PPModelMono", monospace;
+    font-weight: 300;
+    font-size: 12px;
+    color: var(--text-faint);
+    margin: 0;
+    opacity: 0.5;
+}
+.ldr-add-notes-btn {
+    font-family: "PPModelMono", monospace;
+    font-weight: 300;
+    font-size: 12px;
+    color: var(--text-muted);
+    background: none;
+    border: 1px solid var(--background-modifier-border);
+    border-radius: 8px;
+    padding: 8px 18px;
+    cursor: pointer;
+    transition:
+        border-color 0.2s ease,
+        color 0.2s ease;
+    box-shadow: none;
+}
+.ldr-add-notes-btn:hover {
+    border-color: var(--text-muted);
+    color: var(--text-normal);
+}
+
+/* ── Modals ──────────────────────────────── */
+.ldr-picker-modal {
+    padding: 4px;
+}
+.ldr-picker-title {
+    font-family: "PPModelMono", monospace;
+    font-weight: 500;
+    font-size: 13px;
+    color: var(--text-normal);
+    margin: 0 0 14px 0;
+    letter-spacing: 0.06em;
+}
+.ldr-picker-input {
+    width: 100%;
+    font-family: "PPModelMono", monospace;
+    font-weight: 300;
+    font-size: 12px;
+    background-color: var(--background-secondary);
+    border: 1px solid var(--background-modifier-border);
+    border-radius: 8px;
+    padding: 8px 12px;
+    color: var(--text-normal);
+    margin-bottom: 12px;
+    box-sizing: border-box;
+}
+.ldr-picker-input:focus {
+    outline: none;
+    border-color: var(--interactive-accent);
+}
+.ldr-picker-list {
+    max-height: 320px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+.ldr-picker-item {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 8px 10px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background 0.15s ease;
+}
+.ldr-picker-item:hover {
+    background-color: var(--background-modifier-hover);
+}
+.ldr-picker-item-name {
+    font-family: "PPModelMono", monospace;
+    font-weight: 500;
+    font-size: 12px;
+    color: var(--text-normal);
+}
+.ldr-picker-item-path {
+    font-family: "PPModelMono", monospace;
+    font-weight: 300;
+    font-size: 10px;
+    color: var(--text-faint);
+}
+.ldr-image-picker-list {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    max-height: 340px;
+}
+.ldr-image-picker-item {
+    flex-direction: column;
+    align-items: center;
+    padding: 8px;
+    border: 1px solid var(--background-modifier-border);
+    border-radius: 8px;
+}
+.ldr-image-picker-item:hover {
+    border-color: var(--interactive-accent);
+}
+.ldr-picker-thumb {
+    width: 100%;
+    height: 70px;
+    object-fit: cover;
+    border-radius: 4px;
+    margin-bottom: 6px;
+}
+
+/* ── Responsive ───────────────────────────── */
+@media (max-width: 900px) {
+    .ldr-cards-bg-title {
+        font-size: clamp(52px, 12vw, 120px);
+        padding-top: 36px;
+    }
+    .ldr-fan-scene {
+        height: 260px;
+        margin-top: -32px;
+    }
+    .ldr-note-card {
+        width: 190px;
+        height: 150px;
+    }
+    .ldr-note-card-title {
+        font-size: 14px;
+    }
+    .ldr-add-notes-fab {
+        right: 20px;
+        top: 40px;
+    }
+}
+@media (max-width: 640px) {
+    .ldr-cards-bg-title {
+        font-size: clamp(40px, 14vw, 80px);
+        padding-top: 28px;
+    }
+    .ldr-fan-scene {
+        height: 220px;
+        margin-top: -24px;
+        perspective: 900px;
+    }
+    .ldr-note-card {
+        width: 160px;
+        height: 130px;
+        padding: 12px 14px 10px;
+        border-radius: 14px;
+    }
+    .ldr-note-card-title {
+        font-size: 13px;
+    }
+    .ldr-note-card-preview {
+        -webkit-line-clamp: 3;
+        font-size: 9px;
+    }
+    .ldr-add-notes-fab {
+        right: 14px;
+        top: 32px;
+        font-size: 11px;
+        padding: 7px 15px;
+    }
+}
+@media (max-width: 600px) {
+    .ldr-hero,
+    .ldr-quote-row,
+    .ldr-mid-row,
+    .ldr-text-row,
+    .ldr-trio-row,
+    .ldr-divider {
+        padding-left: 20px;
+        padding-right: 20px;
+    }
+    .ldr-mid-row {
+        grid-template-columns: 1fr;
+    }
+    .ldr-trio-row {
+        grid-template-columns: 1fr;
+    }
+    .ldr-quote-row {
+        flex-direction: column;
+        gap: 20px;
+    }
+    .ldr-quote-divider {
+        width: 40px;
+        height: 1px;
+        margin: 0;
+    }
+    .ldr-navbar-center {
+        display: none;
+    }
+}
+
+/* ── Settings Tab — Trio panel config ─────── */
+.ldr-settings-panel-group {
+    border: 1px solid var(--background-modifier-border);
+    border-radius: 8px;
+    margin-bottom: 10px;
+    overflow: hidden;
+}
+.ldr-settings-panel-group summary {
+    padding: 10px 14px;
+    cursor: pointer;
+    font-family: "PPModelMono", monospace;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text-normal);
+    background-color: var(--background-secondary);
+    user-select: none;
+    list-style: none;
+}
+.ldr-settings-panel-group summary:hover {
+    background-color: var(--background-modifier-hover);
+}
+.ldr-settings-panel-inner {
+    padding: 4px 0;
+    background-color: var(--background-primary);
+}
+.ldr-settings-cmd-helper {
+    padding: 0 16px 12px;
+}
+.ldr-settings-cmd-select {
+    width: 100%;
+    font-family: "PPModelMono", monospace;
+    font-size: 11px;
+    font-weight: 300;
+    background-color: var(--background-secondary);
+    border: 1px solid var(--background-modifier-border);
+    border-radius: 6px;
+    padding: 6px 10px;
+    color: var(--text-normal);
+    margin-top: 6px;
+}

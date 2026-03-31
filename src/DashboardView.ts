@@ -8,6 +8,7 @@ import {
   TFile,
   Notice,
   TAbstractFile,
+  Platform,
 } from "obsidian";
 import type { LDRSettings } from "./types";
 
@@ -63,12 +64,7 @@ export class DashboardView extends ItemView {
   // ─────────────────────────────────────────
   private injectFonts(): void {
     if (document.getElementById("ldr-fonts")) return;
-    // Usar el adapter de Obsidian para obtener la ruta real del vault
-    const pluginDir = (this.app as any).vault.adapter.getResourcePath
-      ? null // se resuelve por archivo
-      : null;
     const toURL = (filename: string) => {
-      // Intentar obtener la ruta via el adapter (funciona en desktop y mobile)
       try {
         const adapter = (this.app as any).vault.adapter;
         // En desktop: basePath es la ruta absoluta del vault
@@ -86,24 +82,28 @@ export class DashboardView extends ItemView {
           ?.dir ?? ".obsidian/plugins/ldr-obsidian-home-page";
       return `app://obsidian.md/${pluginPath}/fonts/${filename}`;
     };
-    const faces = [
-      { file: "PPModelMono-Light.otf", weight: 300, style: "normal" },
-      { file: "PPModelMono-LightItalic.otf", weight: 300, style: "italic" },
-      { file: "PPModelMono-Medium.otf", weight: 500, style: "normal" },
-      { file: "PPModelMono-MediumItalic.otf", weight: 500, style: "italic" },
-      { file: "PPModelMono-Super.otf", weight: 900, style: "normal" },
-      { file: "PPModelMono-SuperItalic.otf", weight: 900, style: "italic" },
-    ];
-    const monoCSS = faces
-      .map(
-        (f) => `
+
+    // En mobile los OTF locales no son accesibles via app:// — se omiten y
+    // se usa el monospace del sistema como fallback sin romper nada.
+    const monoCSS = Platform.isMobile
+      ? `@font-face { font-family: 'PPModelMono'; src: local('monospace'); font-display: swap; }`
+      : [
+          { file: "PPModelMono-Light.otf", weight: 300, style: "normal" },
+          { file: "PPModelMono-LightItalic.otf", weight: 300, style: "italic" },
+          { file: "PPModelMono-Medium.otf", weight: 500, style: "normal" },
+          { file: "PPModelMono-MediumItalic.otf", weight: 500, style: "italic" },
+          { file: "PPModelMono-Super.otf", weight: 900, style: "normal" },
+          { file: "PPModelMono-SuperItalic.otf", weight: 900, style: "italic" },
+        ]
+          .map(
+            (f) => `
       @font-face {
         font-family: 'PPModelMono';
         src: url('${toURL(f.file)}') format('opentype');
         font-weight: ${f.weight}; font-style: ${f.style}; font-display: swap;
       }`,
-      )
-      .join("");
+          )
+          .join("");
 
     // Playfair Display para el titulo hero (similar al serif editorial de la referencia)
     if (!document.getElementById("ldr-gfonts")) {

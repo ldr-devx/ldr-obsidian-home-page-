@@ -6,5 +6,5 @@
   "description": "A minimal, customizable home page dashboard for Obsidian.",
   "author": "LDR_Dev",
   "authorUrl": "https://github.com/ldr-devx",
-  "isDesktopOnly": true
+  "isDesktopOnly": false
 }
